@@ -17,6 +17,7 @@
         href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=Barlow+Condensed:wght@200;300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/css/intlTelInput.css">
 </head>
 
 <body>
@@ -158,8 +159,14 @@
 
         function toggleMobileSearch(open) {
             const overlay = document.getElementById('mobile-search-overlay');
-            overlay.classList.toggle('open', open);
-            if (open) setTimeout(() => document.getElementById('m-search-input').focus(), 100);
+            if (open) {
+                overlay.classList.add('open');
+                setTimeout(() => document.getElementById('m-search-input').focus(), 100);
+                if (!window.isPoppingState) history.pushState({ overlay: 'search' }, '', '#search');
+            } else {
+                if (!window.isPoppingState && history.state && history.state.overlay === 'search') { history.back(); return; }
+                overlay.classList.remove('open');
+            }
         }
     </script>
 
@@ -167,30 +174,78 @@
     <section id="hero">
         <div class="luxury-accent">URBANIX LUXURY STREETWEAR</div>
         <div class="hero-glow"></div>
+        <div class="hero-glow hero-glow-2"></div>
         <div class="hero-divider"></div>
         <div class="hero-grid-lines"></div>
-        <div class="hero-main" style="align-items:flex-start;gap:32px;">
-            <h1 class="hero-hl">
-                <span class="w1">WEAR</span>
-                <span class="w2">YOUR</span>
-                <span class="w3">OWN</span>
-                <span class="w4">RULES.</span>
-            </h1>
-        </div>
-        <div class="hero-bottom" style="min-height:24px; align-items:flex-end;">
-            <div class="hero-stats"></div>
-            <div class="hero-side" style="margin-top:0; animation:none; opacity:1;">
-                <p style="margin-bottom:18px; line-height:1.6; font-size:14px;">
-                    Premium streetwear for those who refuse to follow.
-                    Urbanix Section 01 — designed for the streets,
-                    built to last, and defined by culture.
-                    <span
-                        style="font-weight:700; color:var(--white); font-size:13px; letter-spacing:0.12em; text-transform:uppercase; display:block; margin-top:10px; opacity:0.8;">Built
-                        for culture</span>
+
+        <div class="hero-content-wrapper">
+            <!-- Left Side: Typography and CTAs -->
+            <div class="hero-text-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span> NEW DROP — ANIME COLLECTION
+                </div>
+                <h1 class="hero-hl">
+                    <span class="w1">WEAR YOUR</span><br>
+                    <span class="w2">OWN</span><br>
+                    <span class="w3">RULES.</span>
+                </h1>
+                <p class="hero-subtext">
+                    Premium streetwear designed for those who refuse to follow. Built for comfort, defined by culture.
                 </p>
-                <div class="hero-ctas" style="gap:6px;">
-                    <a href="#shop" class="btn-wh">Shop Collection</a>
-                    <a href="#notify" class="btn-gh" id="btn-get-notified">Get Notified</a>
+                <div class="hero-ctas">
+                    <a href="#shop" class="btn-primary-glow">Explore Collection</a>
+                    <a href="#notify" class="btn-outline-glass" id="btn-get-notified">Get Notified</a>
+                </div>
+                <div class="hero-stats-row">
+                    <div class="stat-item">
+                        <span class="stat-val">100%</span>
+                        <span class="stat-lbl">Premium Cotton</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val">240</span>
+                        <span class="stat-lbl">GSM Heavyweight</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val">24h</span>
+                        <span class="stat-lbl">Fast Dispatch</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Rotating Fashion Visuals -->
+            <div class="hero-visuals">
+                <!-- Static Overlays -->
+                <div class="glass-card-tag static-tag-1">
+                    <div class="g-tag-title">Premium Fit</div>
+                    <div class="g-tag-sub">240 GSM</div>
+                </div>
+                <div class="glass-card-tag static-tag-2">
+                    <div class="g-tag-title">New Drop</div>
+                    <div class="g-tag-sub">Collection 01</div>
+                </div>
+
+                <!-- 3D Carousel (10 Cards) -->
+                <div class="hero-carousel">
+                    <img src="image/anime/bleach/anime1.png" alt="Bleach Tee Vol 1" class="carousel-card c-card-1"
+                        loading="eager">
+                    <img src="image/anime/naruto/n2.png" alt="Naruto Tee Vol 2" class="carousel-card c-card-2"
+                        loading="eager">
+                    <img src="image/marvel/spider-man-2.png" alt="Spider-Man Tee Vol 2" class="carousel-card c-card-3"
+                        loading="eager">
+                    <img src="image/anime/naruto/n7-front.png" alt="Naruto Tee Vol 7 Front"
+                        class="carousel-card c-card-4" loading="lazy">
+                    <img src="image/valorant/valorant-agents/va7.png" alt="Valorant Tee Vol 7"
+                        class="carousel-card c-card-5" loading="lazy">
+                    <img src="image/anime/naruto/n3.png" alt="Naruto Tee Vol 3" class="carousel-card c-card-6"
+                        loading="lazy">
+                    <img src="image/anime/bleach/anime5.png" alt="Bleach Tee Vol 5" class="carousel-card c-card-7"
+                        loading="lazy">
+                    <img src="image/anime/naruto/n7-back.png" alt="Naruto Tee Vol 7 Back" class="carousel-card c-card-8"
+                        loading="lazy">
+                    <img src="image/marvel/spider-man-1.png" alt="Spider-Man Tee Vol 1" class="carousel-card c-card-9"
+                        loading="lazy">
+                    <img src="image/valorant/valorant-agents/va3.png" alt="Valorant Tee Vol 3"
+                        class="carousel-card c-card-10" loading="lazy">
                 </div>
             </div>
         </div>
@@ -283,11 +338,6 @@
 
     <!-- PRODUCT PAGE OVERLAY -->
     <div id="product-page">
-        <button class="pp-close-btn" onclick="closeProductPage()">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-        </button>
         <div id="pp-render-target"></div>
     </div>
 
@@ -320,42 +370,20 @@
             const m = document.getElementById('contact-modal');
             m.style.display = 'flex';
             setTimeout(() => m.classList.add('open'), 10);
+            if (!window.isPoppingState) history.pushState({ overlay: 'contact' }, '', '#contact');
         }
         function closeContactModal() {
+            if (!window.isPoppingState && history.state && history.state.overlay === 'contact') { history.back(); return; }
             const m = document.getElementById('contact-modal');
             m.classList.remove('open');
             setTimeout(() => m.style.display = 'none', 400);
         }
 
-        let selectedRevRating = 5;
-        function openReviewModal(pName, pColor) {
-            const modal = document.getElementById('rev-modal');
-            modal.setAttribute('data-pname', pName);
-            modal.setAttribute('data-pcolor', pColor);
-            document.getElementById('rev-color-display').textContent = pColor;
-            modal.classList.add('open');
-            setReviewRating(5);
-        }
-        function closeReviewModal() {
-            document.getElementById('rev-modal').classList.remove('open');
-        }
-        function setReviewRating(n) {
-            selectedRevRating = n;
-            const stars = document.querySelectorAll('.star-rating .star');
-            stars.forEach((s, i) => {
-                s.classList.toggle('active', i < n);
-            });
-        }
-        function submitReview() {
-            closeReviewModal();
-            const success = document.getElementById('rev-success');
-            success.style.display = 'block';
-            setTimeout(() => success.classList.add('show'), 10);
-            setTimeout(() => {
-                success.classList.remove('show');
-                setTimeout(() => success.style.display = 'none', 400);
-            }, 3000);
-        }
+        function openReviewModal() {}
+        function closeReviewModal() {}
+        function setReviewRating() {}
+        function submitReview() {}
+        function showReviewSuccess() {}
 
         // Dynamic Product Page Logic
         function openProductPage(id) {
@@ -369,27 +397,26 @@
             };
 
             const rating = (3.5 + rng(seed) * 1.3).toFixed(1);
-            const reviews = Math.floor(rng(seed + 1) * 800) + 120;
+            const reviewsCount = Math.floor(rng(seed + 1) * 38) + 12; // Realistic counts under 50
             const mrp = [699, 899, 1299, 1599, 1999][Math.floor(rng(seed + 2) * 5)];
             const discount = Math.floor(((mrp - 499) / mrp) * 100);
             const modelCode = `FS49-${p.cat.slice(0, 3).toUpperCase()}-${id}-P`;
 
             // Real Color Logic
             let color = "Black";
-            if (p.name.includes("Bleach Tee \u2013 Vol.3") || p.name.includes("Bleach Tee \u2013 Vol.4") || p.name.includes("Bleach Tee \u2013 Vol.5")) color = "White";
-            if (p.name.includes("Fire Force Tee \u2013 Vol.4") || p.name.includes("Valorant Tee")) color = "Green";
+            if (p.name.includes("Bleach Tee \u2013 Vol.3") || p.name.includes("Bleach Tee \u2013 Vol.4") || p.name.includes("Bleach Tee \u2013 Vol.5") || p.name === "Valorant Tee \u2013 Vol.22") color = "White";
+            if (p.name.includes("Fire Force Tee \u2013 Vol.4") || p.name === "Valorant Tee \u2013 Vol.4") color = "Green";
 
-            const colorHex = color === "White" ? "#fff" : (color === "Green" ? "#4caf50" : "#111");
+            const colorHex = color === "White" ? "#fff" : (color === "Green" ? (p.name === "Valorant Tee \u2013 Vol.4" ? "#374b3e" : "#4caf50") : "#111");
 
             // FIX: Safely handle image — always produce an array
             let image = Array.isArray(p.image) ? [...p.image] : [p.image];
 
-            const isValorant = p.name.includes("Valorant Tee");
-            const isWhite = ["Bleach Tee \u2013 Vol.3", "Bleach Tee \u2013 Vol.4", "Bleach Tee \u2013 Vol.5"].includes(p.name);
+            const isWhite = ["Bleach Tee \u2013 Vol.3", "Bleach Tee \u2013 Vol.4", "Bleach Tee \u2013 Vol.5", "Valorant Tee \u2013 Vol.22"].includes(p.name);
             const isNaruto7 = p.name === "Naruto Tee \u2013 Vol.7";
 
             // FIX: Use "image/universal-pics/" (no space) consistently
-            if (isValorant) {
+            if (p.name.includes("Fire Force Tee \u2013 Vol.4") || p.name === "Valorant Tee \u2013 Vol.4") {
                 image.push('image/universal-pics/greenback.jpg');
             } else if (isWhite) {
                 image.push('image/universal-pics/whiteback.jpg');
@@ -398,63 +425,7 @@
             }
             image.push('image/universal-pics/sizechat.png');
 
-            const namesPool = ['Gatha', 'Reyansh', 'Mihika', 'Trisha', 'Aarav', 'Vedant', 'Kiara', 'Samriddhi', 'Ritam', 'Ishani', 'Tanmay', 'Devansh', 'Mahiv', 'Nandini', 'Rhythmkar', 'Aryan', 'Priyanshi', 'Aditi', 'Rohan', 'Sneha', 'Arijit', 'Dev'];
-            const textsPool = [
-                'Fabric quality feels premium', 'Print looks even better in real life', 'The oversized fit is exactly what I wanted',
-                'Soft cotton and comfortable stitching', 'Back print detailing is amazing', 'Loved the vibrant colors',
-                'Best anime tee I own so far', 'True to size and very comfortable', 'Packaging was also very premium',
-                'Great for daily casual wear', 'The graphic doesn\'t fade after wash', 'Highly recommend for streetwear fans'
-            ];
-
-            const seededShuffle = (arr, s) => {
-                let m = arr.length, t, i;
-                let r = s;
-                while (m) {
-                    r = (r * 9301 + 49297) % 233280;
-                    i = Math.floor((r / 233280) * m--);
-                    t = arr[m]; arr[m] = arr[i]; arr[i] = t;
-                }
-                return arr;
-            };
-
-            const shuffledNames = seededShuffle([...namesPool], seed + 10);
-            const shuffledTexts = seededShuffle([...textsPool], seed + 20);
-
             const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
-            const reviewCount = Math.floor(rng(seed + 5) * 6) + 5;
-            let reviewsHtml = '';
-
-            for (let i = 0; i < reviewCount; i++) {
-                const rSeed = seed + i * 13;
-                const name = shuffledNames[i % shuffledNames.length];
-                const text = shuffledTexts[i % shuffledTexts.length];
-                const starCount = Math.floor(rng(rSeed + 2) * 2) + 4;
-                const day = Math.floor(rng(rSeed + 3) * 15) + 16;
-                const size = sizes[Math.floor(rng(rSeed + 4) * sizes.length)];
-                const avatarId = Math.floor(rng(rSeed + 6) * 70);
-
-                reviewsHtml += `
-        <div class="review-card">
-          <div class="rev-user">
-            <div class="rev-avatar">
-              <img src="https://i.pravatar.cc/100?u=${avatarId}" alt="avatar">
-            </div>
-            <span class="rev-name">${name}</span>
-          </div>
-          <div class="rev-stars-row">
-            <div class="rev-stars">${'★'.repeat(starCount)}${'☆'.repeat(5 - starCount)}</div>
-            <span class="rev-verified">Verified Purchase</span>
-          </div>
-          <div class="rev-header">Reviewed in India on ${day} May 2026</div>
-          <div class="rev-meta">Color: ${color} | Size: ${size}</div>
-          <p class="rev-text">${text}. One of the best purchases I've made this month.</p>
-          <div class="rev-actions">
-            <button class="rev-act-btn">Helpful</button>
-            <span class="rev-report">Report</span>
-          </div>
-        </div>
-      `;
-            }
 
             const target = document.getElementById('pp-render-target');
             target.innerHTML = `
@@ -483,7 +454,7 @@
               ${'★'.repeat(Math.floor(rating))}${'☆'.repeat(5 - Math.floor(rating))}
             </div>
             <span class="pp-rating-val">${rating} ★</span>
-            <span class="pp-review-count">${reviews.toLocaleString()} ratings</span>
+            <span class="pp-review-count">${reviewsCount} ratings</span>
           </div>
 
           <div class="pp-price-section">
@@ -627,9 +598,9 @@
           <div class="pp-btns">
             <button class="pp-btn-atc" onclick="ppAddToCart('${id}')">Add To Bag</button>
             <button class="pp-btn-buy" onclick="buyNow('${id}', event)"><span>Buy Now</span></button>
-            <button class="pp-btn-wish ${wishlist.some(w => String(w.id) === String(id)) ? 'active' : ''}" onclick="toggleWish('${id}', event)">
+            <button class="pp-btn-wish ${wishlist.some(w => String(w.id) === String(id)) ? 'active' : ''}" onclick="toggleWish('${id}', event)" data-wish-id="${id}">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:middle; margin-right:6px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              Add to Wish List
+              <span class="wish-text">${wishlist.some(w => String(w.id) === String(id)) ? 'Remove from Wishlist' : 'Add to Wishlist'}</span>
             </button>
           </div>
         </div>
@@ -638,12 +609,13 @@
       <div class="pp-container" style="padding-top:0;">
         <div class="pp-reviews-section">
           <div class="pp-rev-header">
-            <h2 class="pp-rev-title" style="margin-bottom:0;">Top Reviews From India</h2>
+            <h2 class="pp-rev-title">Top Reviews From India</h2>
           </div>
-          <div class="pp-rev-grid">
-            ${reviewsHtml}
-          </div>
-          <div style="margin-top:40px; text-align:center;">
+          <div class="pp-empty-reviews">
+            <div class="empty-rev-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.3; margin-bottom:12px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            No reviews available yet.
           </div>
         </div>
       </div>
@@ -651,9 +623,11 @@
 
             document.getElementById('product-page').classList.add('open');
             document.body.style.overflow = 'hidden';
+            if (!window.isPoppingState) history.pushState({ overlay: 'product', productId: id }, '', '#product-' + id);
         }
 
         function closeProductPage() {
+            if (!window.isPoppingState && history.state && history.state.overlay === 'product') { history.back(); return; }
             document.getElementById('product-page').classList.remove('open');
             document.body.style.overflow = '';
         }
@@ -852,17 +826,17 @@
             const NEW_DATA = [
 
                 // BLEACH
-                { id: 1,  name: "Bleach Tee \u2013 Vol.1", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime1.png", badge: "new" },
-                { id: 2,  name: "Bleach Tee \u2013 Vol.2", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime2.png" },
-                { id: 3,  name: "Bleach Tee \u2013 Vol.3", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime3.png" },
-                { id: 4,  name: "Bleach Tee \u2013 Vol.4", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime4.png", badge: "hot" },
-                { id: 5,  name: "Bleach Tee \u2013 Vol.5", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime5.png" },
-                { id: 6,  name: "Bleach Tee \u2013 Vol.6", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime6.png" },
-                { id: 7,  name: "Bleach Tee \u2013 Vol.7", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime7.png" },
+                { id: 1, name: "Bleach Tee \u2013 Vol.1", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime1.png", badge: "new" },
+                { id: 2, name: "Bleach Tee \u2013 Vol.2", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime2.png" },
+                { id: 3, name: "Bleach Tee \u2013 Vol.3", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime3.png" },
+                { id: 4, name: "Bleach Tee \u2013 Vol.4", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime4.png", badge: "hot" },
+                { id: 5, name: "Bleach Tee \u2013 Vol.5", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime5.png" },
+                { id: 6, name: "Bleach Tee \u2013 Vol.6", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime6.png" },
+                { id: 7, name: "Bleach Tee \u2013 Vol.7", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/bleach/anime7.png" },
 
                 // NARUTO
-                { id: 8,  name: "Naruto Tee \u2013 Vol.1", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/naruto/n1.png", badge: "new" },
-                { id: 9,  name: "Naruto Tee \u2013 Vol.2", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/naruto/n2.png" },
+                { id: 8, name: "Naruto Tee \u2013 Vol.1", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/naruto/n1.png", badge: "new" },
+                { id: 9, name: "Naruto Tee \u2013 Vol.2", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/naruto/n2.png" },
                 { id: 10, name: "Naruto Tee \u2013 Vol.3", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/naruto/n3.png" },
                 { id: 11, name: "Naruto Tee \u2013 Vol.4", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/naruto/n4.png" },
                 { id: 12, name: "Naruto Tee \u2013 Vol.5", cat: "anime", catLabel: "Anime", price: 499, image: "image/anime/naruto/n5.png", badge: "hot" },
@@ -905,15 +879,15 @@
                 { id: 28, name: "Spider-Man Tee \u2013 Vol.3", cat: "marvel", catLabel: "Marvel", price: 499, image: "image/marvel/spider-man-3.png" },
 
                 // VALORANT AGENTS
-                { id: 29, name: "Valorant Tee \u2013 Vol.1",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va1.png",  badge: "new" },
-                { id: 30, name: "Valorant Tee \u2013 Vol.2",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va2.png" },
-                { id: 31, name: "Valorant Tee \u2013 Vol.3",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va3.png" },
-                { id: 32, name: "Valorant Tee \u2013 Vol.4",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va4.png" },
-                { id: 33, name: "Valorant Tee \u2013 Vol.5",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va5.png" },
-                { id: 34, name: "Valorant Tee \u2013 Vol.6",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va6.1.png" },
-                { id: 35, name: "Valorant Tee \u2013 Vol.7",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va7.png" },
-                { id: 36, name: "Valorant Tee \u2013 Vol.8",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va8.png" },
-                { id: 37, name: "Valorant Tee \u2013 Vol.9",  cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va9.png" },
+                { id: 29, name: "Valorant Tee \u2013 Vol.1", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va1.png", badge: "new" },
+                { id: 30, name: "Valorant Tee \u2013 Vol.2", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va2.png" },
+                { id: 31, name: "Valorant Tee \u2013 Vol.3", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va3.png" },
+                { id: 32, name: "Valorant Tee \u2013 Vol.4", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va4.png" },
+                { id: 33, name: "Valorant Tee \u2013 Vol.5", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va5.png" },
+                { id: 34, name: "Valorant Tee \u2013 Vol.6", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va6.1.png" },
+                { id: 35, name: "Valorant Tee \u2013 Vol.7", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va7.png" },
+                { id: 36, name: "Valorant Tee \u2013 Vol.8", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va8.png" },
+                { id: 37, name: "Valorant Tee \u2013 Vol.9", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va9.png" },
                 { id: 38, name: "Valorant Tee \u2013 Vol.10", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va10.png" },
                 { id: 39, name: "Valorant Tee \u2013 Vol.11", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va11.png" },
                 { id: 40, name: "Valorant Tee \u2013 Vol.12", cat: "valorant", catLabel: "Valorant", price: 499, image: "image/valorant/valorant-agents/va12.png" },
@@ -1180,13 +1154,13 @@
                               <span>Buy Now</span>
                             </button>
                             <button class="btn-add" onclick="quickAdd('${p.id}', event)">+ Bag</button>
-                            <button class="btn-wish" onclick="toggleWish('${p.id}', event)" title="Wishlist">
+                            <button class="btn-wish ${wishlist.some(w => String(w.id) === String(p.id)) ? 'active' : ''}" onclick="toggleWish('${p.id}', event)" title="Wishlist" data-wish-id="${p.id}">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                               </svg>
                             </button>
                           </div>
-                          <button class="p-card-wish-float ${wishlist.some(w => String(w.id) === String(p.id)) ? 'active' : ''}" onclick="toggleWish('${p.id}', event)" title="Wishlist">
+                          <button class="p-card-wish-float ${wishlist.some(w => String(w.id) === String(p.id)) ? 'active' : ''}" onclick="toggleWish('${p.id}', event)" title="Wishlist" data-wish-id="${p.id}">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                             </svg>
@@ -1328,8 +1302,10 @@
         function openCart() {
             document.getElementById('cart-panel').classList.add('open');
             document.getElementById('cart-overlay').classList.add('show');
+            if (!window.isPoppingState) history.pushState({ overlay: 'cart' }, '', '#cart');
         }
         function closeCart() {
+            if (!window.isPoppingState && history.state && history.state.overlay === 'cart') { history.back(); return; }
             document.getElementById('cart-panel').classList.remove('open');
             document.getElementById('cart-overlay').classList.remove('show');
         }
@@ -1350,8 +1326,8 @@
             if (!p) return;
 
             let color = 'Black';
-            if (['Bleach Tee \u2013 Vol.3', 'Bleach Tee \u2013 Vol.4', 'Bleach Tee \u2013 Vol.5'].includes(p.name)) color = 'White';
-            if (p.name.includes('Valorant Tee')) color = 'Green';
+            if (['Bleach Tee \u2013 Vol.3', 'Bleach Tee \u2013 Vol.4', 'Bleach Tee \u2013 Vol.5', 'Valorant Tee \u2013 Vol.22'].includes(p.name)) color = 'White';
+            if (p.name.includes('Fire Force Tee \u2013 Vol.4') || p.name === 'Valorant Tee \u2013 Vol.4') color = 'Green';
 
             // FIX: safely get first image
             const img = Array.isArray(p.image) ? p.image[0] : p.image;
@@ -1368,9 +1344,11 @@
             document.getElementById('checkout-step2').style.display = 'none';
             document.getElementById('checkout-overlay-bg').classList.add('open');
             document.body.style.overflow = 'hidden';
+            if (!window.isPoppingState) history.pushState({ overlay: 'checkout', productId: id }, '', '#checkout-' + id);
         }
 
         function closeCheckout() {
+            if (!window.isPoppingState && history.state && history.state.overlay === 'checkout') { history.back(); return; }
             document.getElementById('checkout-overlay-bg').classList.remove('open');
             document.body.style.overflow = '';
         }
@@ -1387,11 +1365,14 @@
                 if (!el.value.trim()) { el.classList.add('error'); valid = false; }
             });
             if (!valid) { showToast('Please fill all required fields'); return; }
-            const phone = document.getElementById('co-phone');
-            if (!/^[6-9]\d{9}$/.test(phone.value.replace(/\D/g, ''))) {
-                phone.classList.add('error');
-                showToast('Enter a valid 10-digit phone number'); return;
+
+            // Validate Phone with intl-tel-input
+            const phoneEl = document.getElementById('co-phone');
+            if (window.iti && !window.iti.isValidNumber()) {
+                phoneEl.classList.add('error');
+                showToast('Enter a valid phone number'); return;
             }
+
             const pin = document.getElementById('co-pin');
             if (!/^\d{6}$/.test(pin.value.trim())) {
                 pin.classList.add('error');
@@ -1408,50 +1389,50 @@
             document.getElementById('checkout-step1').style.display = 'block';
         }
 
-async function proceedToPayment() {
-    const btn = document.querySelector('.checkout-btn-pay');
-    btn.disabled = true;
-    btn.textContent = 'Saving order…';
+        async function proceedToPayment() {
+            const btn = document.querySelector('.checkout-btn-pay');
+            btn.disabled = true;
+            btn.textContent = 'Saving order…';
 
-    const p = ALL_PRODUCTS.find(x => String(x.id) === String(_coPid));
-    const selectedSize = document.getElementById('selected-size')?.textContent || 'M';
+            const p = ALL_PRODUCTS.find(x => String(x.id) === String(_coPid));
+            const selectedSize = document.getElementById('selected-size')?.textContent || 'M';
 
-    const orderData = {
-        customerName:  document.getElementById('co-fullname').value.trim(),
-        phone:         document.getElementById('co-phone').value.trim(),
-        address: {
-            street: document.getElementById('co-address').value.trim(),
-            city:   document.getElementById('co-city').value.trim(),
-            state:  document.getElementById('co-state').value.trim(),
-            pin:    document.getElementById('co-pin').value.trim(),
-        },
-        productName:   p ? p.name : 'Unknown Product',
-        size:          selectedSize,
-        quantity:      1,
-        total:         599,
-        paymentMethod: 'Razorpay',
-    };
+            const orderData = {
+                customerName: document.getElementById('co-fullname').value.trim(),
+                phone: window.iti ? window.iti.getNumber() : document.getElementById('co-phone').value.trim(),
+                address: {
+                    street: document.getElementById('co-address').value.trim(),
+                    city: document.getElementById('co-city').value.trim(),
+                    state: document.getElementById('co-state').value.trim(),
+                    pin: document.getElementById('co-pin').value.trim(),
+                },
+                productName: p ? p.name : 'Unknown Product',
+                size: selectedSize,
+                quantity: 1,
+                total: 599,
+                paymentMethod: 'Razorpay',
+            };
 
-    try {
-        const res = await fetch('/api/orders', {
-            method:  'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body:    JSON.stringify(orderData),
-        });
-        const data = await res.json();
-        if (!data.success) throw new Error(data.error || 'Order failed');
-        console.log('✅ Order saved:', data.orderId);
-    } catch (err) {
-        console.error('Order save failed:', err.message);
-        // Still proceed to payment even if DB save fails
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '&#128274; PROCEED TO PAYMENT &mdash; ₹599';
-    }
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData),
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || 'Order failed');
+                console.log('✅ Order saved:', data.orderId);
+            } catch (err) {
+                console.error('Order save failed:', err.message);
+                // Still proceed to payment even if DB save fails
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '&#128274; PROCEED TO PAYMENT &mdash; ₹599';
+            }
 
-    closeCheckout();
-    window.open('https://rzp.io/rzp/J1q7OOg', '_blank');
-}
+            closeCheckout();
+            window.open('https://rzp.io/rzp/J1q7OOg', '_blank');
+        }
 
         // ── MISC ──────────────────────────────────────────────
         function showToast(msg) {
@@ -1481,7 +1462,9 @@ async function proceedToPayment() {
             const p = ALL_PRODUCTS.find(x => String(x.id) === String(id));
             if (!p) return;
             const idx = wishlist.findIndex(w => String(w.id) === String(id));
-            if (idx > -1) {
+            const isAdded = idx === -1;
+
+            if (!isAdded) {
                 wishlist.splice(idx, 1);
                 showToast(`Removed from wishlist`);
             } else {
@@ -1489,7 +1472,20 @@ async function proceedToPayment() {
                 showToast(`Added to wishlist`);
             }
             updateWishlistUI();
-            renderPage();
+
+            // Optimistic UI updates
+            const buttons = document.querySelectorAll(`[data-wish-id="${id}"]`);
+            buttons.forEach(btn => {
+                if (isAdded) {
+                    btn.classList.add('active');
+                    const span = btn.querySelector('.wish-text');
+                    if (span) span.textContent = 'Remove from Wishlist';
+                } else {
+                    btn.classList.remove('active');
+                    const span = btn.querySelector('.wish-text');
+                    if (span) span.textContent = 'Add to Wishlist';
+                }
+            });
         }
 
         function updateWishlistUI() {
@@ -1524,38 +1520,72 @@ async function proceedToPayment() {
         function openWishlist() {
             document.getElementById('wishlist-panel').classList.add('open');
             document.getElementById('wish-overlay').classList.add('show');
+            if (!window.isPoppingState) history.pushState({ overlay: 'wishlist' }, '', '#wishlist');
         }
 
         function closeWishlist() {
+            if (!window.isPoppingState && history.state && history.state.overlay === 'wishlist') { history.back(); return; }
             document.getElementById('wishlist-panel').classList.remove('open');
             document.getElementById('wish-overlay').classList.remove('show');
         }
 
         // ── BOOT ─────────────────────────────────────────────
+        window.isPoppingState = false;
         loadProductsFromServer();
         checkUrlSearch();
 
+        // Initialize International Phone Input
+        function initPhoneInput() {
+            const input = document.querySelector("#co-phone");
+            if (input && window.intlTelInput) {
+                window.iti = window.intlTelInput(input, {
+                    initialCountry: "in",
+                    separateDialCode: true,
+                    dropdownContainer: document.body,
+                    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/js/utils.js",
+                });
+            }
+        }
+        // Small delay to ensure DOM and script are ready
+        setTimeout(initPhoneInput, 500);
+
         window.addEventListener('popstate', (e) => {
+            window.isPoppingState = true;
+
+            document.getElementById('product-page').classList.remove('open');
             document.getElementById('cart-panel').classList.remove('open');
             document.getElementById('cart-overlay').classList.remove('show');
             document.getElementById('wishlist-panel').classList.remove('open');
             document.getElementById('wish-overlay').classList.remove('show');
-            document.getElementById('product-page').classList.remove('open');
+            document.getElementById('checkout-overlay-bg').classList.remove('open');
+            const searchOverlay = document.getElementById('mobile-search-overlay');
+            if (searchOverlay) searchOverlay.classList.remove('open');
+            const contactModal = document.getElementById('contact-modal');
+            if (contactModal) {
+                contactModal.classList.remove('open');
+                contactModal.style.display = 'none';
+            }
+            document.getElementById('nav-links').classList.remove('active');
+            document.getElementById('mobile-toggle').classList.remove('active');
+            document.getElementById('nav-overlay').classList.remove('show');
+
             document.body.style.overflow = '';
 
-            if (e.state) {
-                if (e.state.productId) {
-                    openProductPage(e.state.productId);
-                } else if (e.state.view === 'cart') {
-                    document.getElementById('cart-panel').classList.add('open');
-                    document.getElementById('cart-overlay').classList.add('show');
-                } else if (e.state.view === 'wishlist') {
-                    document.getElementById('wishlist-panel').classList.add('open');
-                    document.getElementById('wish-overlay').classList.add('show');
-                } else if (e.state.route && e.state.route !== 'contact') {
-                    navigate(e.state.route);
+            if (e.state && e.state.overlay) {
+                switch (e.state.overlay) {
+                    case 'product': openProductPage(e.state.productId); break;
+                    case 'cart': openCart(); break;
+                    case 'wishlist': openWishlist(); break;
+                    case 'checkout': buyNow(e.state.productId); break;
+                    case 'contact': openContactModal(); break;
+                    case 'search': toggleMobileSearch(true); break;
+                    case 'menu': if (window.toggleMobileMenu) window.toggleMobileMenu(true); break;
                 }
+            } else if (e.state && e.state.route && e.state.route !== 'contact') {
+                navigate(e.state.route);
             }
+
+            setTimeout(() => { window.isPoppingState = false; }, 50);
         });
     </script>
 
@@ -1642,6 +1672,7 @@ async function proceedToPayment() {
         }
 
         function closeMobileMenu() {
+            if (!window.isPoppingState && history.state && history.state.overlay === 'menu') { history.back(); return; }
             document.getElementById('nav-links').classList.remove('active');
             document.getElementById('mobile-toggle').classList.remove('active');
             document.getElementById('nav-overlay').classList.remove('show');
@@ -1649,13 +1680,24 @@ async function proceedToPayment() {
 
         // Patch toggleMobileMenu to show overlay
         const _origToggle = window.toggleMobileMenu;
-        window.toggleMobileMenu = function () {
+        window.toggleMobileMenu = function (forceOpen) {
             const links = document.getElementById('nav-links');
             const toggle = document.getElementById('mobile-toggle');
             const overlay = document.getElementById('nav-overlay');
-            links.classList.toggle('active');
-            toggle.classList.toggle('active');
-            overlay.classList.toggle('show', links.classList.contains('active'));
+            const isOpen = links.classList.contains('active');
+            let willOpen = forceOpen !== undefined ? forceOpen : !isOpen;
+
+            if (willOpen && !isOpen) {
+                links.classList.add('active');
+                toggle.classList.add('active');
+                overlay.classList.add('show');
+                if (!window.isPoppingState) history.pushState({ overlay: 'menu' }, '', '#menu');
+            } else if (!willOpen && isOpen) {
+                if (!window.isPoppingState && history.state && history.state.overlay === 'menu') { history.back(); return; }
+                links.classList.remove('active');
+                toggle.classList.remove('active');
+                overlay.classList.remove('show');
+            }
         };
 
         // Patch updateCartUI to sync bottom bar badge
@@ -1705,9 +1747,11 @@ async function proceedToPayment() {
                         <span>Qty: 1</span>
                     </div>
                 </div>
-        <div class="checkout-product-price">₹599</div>
-            <div style="font-size:11px; color:var(--white3); font-weight:400; letter-spacing:0.03em; margin-top:3px;">₹499 + ₹100 delivery</div>
-        </div>
+                <div class="checkout-product-price">₹599</div>
+                <div
+                    style="font-size:11px; color:var(--white3); font-weight:400; letter-spacing:0.03em; margin-top:3px;">
+                    ₹499 + ₹100 delivery</div>
+            </div>
             <div class="checkout-form-body">
                 <div class="checkout-form-group">
                     <label class="checkout-form-label" for="co-fullname">Full Name *</label>
@@ -1772,7 +1816,8 @@ async function proceedToPayment() {
                 </div>
                 <div class="billing-row">
                     <span class="billing-label">Discount (68% OFF)</span>
-                    <span style="color:#5cb85c;font-family:'Barlow Condensed',sans-serif;font-size:15px;">&minus; ₹1,100</span>
+                    <span style="color:#5cb85c;font-family:'Barlow Condensed',sans-serif;font-size:15px;">&minus;
+                        ₹1,100</span>
                 </div>
                 <div class="billing-row">
                     <span class="billing-label">Selling Price</span>
@@ -1823,6 +1868,8 @@ async function proceedToPayment() {
 
     </div>
     <!-- END CHECKOUT OVERLAY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.4/build/js/intlTelInput.min.js"></script>
 
 </body>
 
